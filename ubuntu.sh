@@ -744,6 +744,57 @@ pgsql.log_notice = 0
 EOF
 ${systemctl} restart postgresql
 fi
+# -- DB Version: 15,16
+# -- OS Type: linux
+# -- DB Type: web
+# -- Total Memory (RAM): 8 GB
+# -- CPUs num: 4
+# -- Connections num: 100
+# -- Data Storage: ssd
+if [ "$AvailableRAM" -ge "8192" ];then 
+sudo -u postgres psql -c "ALTER SYSTEM SET max_connections = '100';"
+sudo -u postgres psql -c "ALTER SYSTEM SET shared_buffers = '2GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET effective_cache_size = '6GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET maintenance_work_mem = '512MB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET checkpoint_completion_target = '0.9';"
+sudo -u postgres psql -c "ALTER SYSTEM SET wal_buffers = '16MB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET default_statistics_target = '100';"
+sudo -u postgres psql -c "ALTER SYSTEM SET random_page_cost = '1.1';"
+sudo -u postgres psql -c "ALTER SYSTEM SET effective_io_concurrency = '200';"
+sudo -u postgres psql -c "ALTER SYSTEM SET work_mem = '20164kB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET huge_pages = 'off';"
+sudo -u postgres psql -c "ALTER SYSTEM SET min_wal_size = '1GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_wal_size = '4GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_worker_processes = '4';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers_per_gather = '2';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers = '4';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_maintenance_workers = '2';"
+else
+# -- DB Version: 15,16
+# -- OS Type: linux
+# -- DB Type: web
+# -- Total Memory (RAM): 4 GB
+# -- CPUs num: 4
+# -- Connections num: 100
+# -- Data Storage: ssd
+sudo -u postgres psql -c "ALTER SYSTEM SET max_connections = '100';"
+sudo -u postgres psql -c "ALTER SYSTEM SET shared_buffers = '1GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET effective_cache_size = '3GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET maintenance_work_mem = '256MB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET checkpoint_completion_target = '0.9';"
+sudo -u postgres psql -c "ALTER SYSTEM SET wal_buffers = '16MB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET default_statistics_target = '100';"
+sudo -u postgres psql -c "ALTER SYSTEM SET random_page_cost = '1.1';"
+sudo -u postgres psql -c "ALTER SYSTEM SET effective_io_concurrency = '200';"
+sudo -u postgres psql -c "ALTER SYSTEM SET work_mem = '9709kB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET huge_pages = 'off';"
+sudo -u postgres psql -c "ALTER SYSTEM SET min_wal_size = '1GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_wal_size = '4GB';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_worker_processes = '4';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers_per_gather = '2';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers = '4';"
+sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_maintenance_workers = '2';"
+fi
 ###########################
 # Installation Redis      #
 ###########################
