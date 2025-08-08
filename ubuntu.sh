@@ -55,7 +55,7 @@ if [ -f "$CONFIGFILE" ]; then
         . ./$CONFIGFILE
         NCDBNAME="${NCDBNAME,,}"
         NCDBUSER="${NCDBUSER,,}"
-        sleep 2
+        #sleep 2
 else
         clear
         echo ""
@@ -1179,7 +1179,7 @@ ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable survey_clien
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable firstrunwizard
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable federation
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable support
-# ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable logreader
+${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable logreader
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ config:app:set settings profile_enabled_by_default --value="0"
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:enable admin_audit
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:enable files_pdfviewer
@@ -1208,7 +1208,6 @@ ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ db:add-missing-indices
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ db:add-missing-columns
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ db:convert-filecache-bigint
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ security:certificates:import /etc/ssl/certs/ssl-cert-snakeoil.pem
-${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ config:app:set settings profile_enabled_by_default --value="0"
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ maintenance:repair --include-expensive
 ${clear}
 nextcloud_scan_data
