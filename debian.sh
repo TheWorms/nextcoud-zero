@@ -746,6 +746,7 @@ pgsql.ignore_notice = 0
 pgsql.log_notice = 0
 EOF
 fi
+cd /
 # -- DB Version: 15,16
 # -- OS Type: linux
 # -- DB Type: web
