@@ -727,7 +727,8 @@ y
 EOF
         mariadb -u root -e "SET PASSWORD FOR root@'localhost' = PASSWORD('$MARIADBROOTPASSWORD'); FLUSH PRIVILEGES;"
 else
-${apt} install -y php$PHPVERSION-pgsql postgresql-15 --allow-change-held-packages
+cd /
+${apt} install -y php$PHPVERSION-pgsql postgresql-16 --allow-change-held-packages
 sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}';"
 sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UNICODE';"
 sudo -u postgres psql -c "ALTER DATABASE ${NCDBNAME} OWNER TO ${NCDBUSER};"
@@ -744,7 +745,6 @@ pgsql.log_notice = 0
 EOF
 ${systemctl} restart postgresql
 fi
-cd /
 # -- DB Version: 15,16
 # -- OS Type: linux
 # -- DB Type: web

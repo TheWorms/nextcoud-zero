@@ -729,7 +729,8 @@ y
 EOF
         mariadb -u root -e "SET PASSWORD FOR root@'localhost' = PASSWORD('$MARIADBROOTPASSWORD'); FLUSH PRIVILEGES;"
 else
-${apt} install -y php$PHPVERSION-pgsql postgresql-15 --allow-change-held-packages
+cd /
+${apt} install -y php$PHPVERSION-pgsql postgresql-16 --allow-change-held-packages
 sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}';"
 sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UNICODE';"
 sudo -u postgres psql -c "ALTER DATABASE ${NCDBNAME} OWNER TO ${NCDBUSER};"
@@ -746,8 +747,7 @@ pgsql.ignore_notice = 0
 pgsql.log_notice = 0
 EOF
 fi
-cd /
-# -- DB Version: 15,16
+# -- DB Version: 16
 # -- OS Type: linux
 # -- DB Type: web
 # -- Total Memory (RAM): 8 GB
@@ -773,7 +773,7 @@ sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers_per_gather = '2'
 sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_workers = '4';"
 sudo -u postgres psql -c "ALTER SYSTEM SET max_parallel_maintenance_workers = '2';"
 else
-# -- DB Version: 15,16
+# -- DB Version: 16
 # -- OS Type: linux
 # -- DB Type: web
 # -- Total Memory (RAM): 4 GB
