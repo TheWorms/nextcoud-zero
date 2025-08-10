@@ -1226,8 +1226,8 @@ ${cat} <<EOF >>/etc/crowdsec/acquis.yaml
 #Nextcloud by c-rieger.de
 filenames:
  - /var/log/nextcloud/$NEXTCLOUDDNS.log
-labels:
-  type: Nextcloud
+#labels:
+#  type: Nextcloud
 ---
 EOF
 ${systemctl} reload crowdsec.service
