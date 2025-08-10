@@ -1,6 +1,6 @@
 #!/bin/bash
 ##########################################################################################
-# DEBIAN 12 x86_64
+# DEBIAN 12 und Debian 13 x86_64
 # Nextcloud latest (or older Versions)
 # Based on nginx, PHP, MariaDB/postgreSQL, Redis, crowdsec, ufw ...
 # Carsten Rieger IT-Services (https://www.c-rieger.de)
@@ -90,6 +90,7 @@ fi
 if [ $TCP_OPT == "y" ] 
 then
 ${wget} -O /etc/sysctl.d/100-nextcloud.conf -q https://codeberg.org/criegerde/nextcloud/raw/branch/master/etc/sysctl.d/100-nextcloud.conf
+${systemctl} restart systemd-sysctl.service
 fi
 # D: TCP-Optimierungen
 # E: TCP Optimizations
@@ -119,7 +120,7 @@ echo "*************************************************"
 echo ""
 echo -e "* Test: Root ...............::::::::::::::::\033[32m OK\033[0m *"
 echo ""
-if ([ "$(lsb_release -r | awk '{ print $2 }')" = "11" ] ||  [ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ] ||  [ "$(lsb_release -r | awk '{ print $2 }')" = "13" ]);
 	then
  		echo -e "* Test: Debian "$(lsb_release -r | awk '{ print $2 }')" was found ........::::::::\033[32m OK\033[0m *"
 echo ""
@@ -128,7 +129,7 @@ clear
 echo ""
 echo -e " »\e[1;31m"
 echo "******************************************************"
-echo "*   Sie verwenden KEIN DEBIAN 11 / 12 x86_64         *"
+echo "*   Sie verwenden KEIN DEBIAN 12 / 13 x86_64         *"
 echo "******************************************************"
 echo  -e "\033[0m"
 echo ""
@@ -182,7 +183,7 @@ crontab -u www-data -r
 rm -f /etc/sudoers.d/acmeuser
 apt autoremove -y
 apt autoclean -y
-sed -i '/vm.overcommit_memory = 1/d' /etc/sysctl.conf
+rm -f /etc/sysctl.d/*.conf
 rm -f /tmp/installation
 echo ""
 echo "Done!"
@@ -247,7 +248,11 @@ if [ ! -d "/home/$BENUTZERNAME/Nextcloud-Installationsskript/" ]; then
   echo "*************************************************"
   echo ""
   echo -e "* Press Ctrl+C To abort  // Drücke STRG+C um abzubrechen"
-  seconds=5
+  if ([ "$(lsb_release -r | awk '{ print $2 }')" = "13" ]);
+  then
+  PHPVERSION="8.4"
+  fi
+  seconds=3
   while [ $seconds -gt 0 ]; do
    echo -ne "* INSTALLATION STARTET IN $seconds\033[0K\r"
    sleep 1
@@ -406,6 +411,8 @@ ${systemctl} mask sleep.target suspend.target hibernate.target hybrid-sleep.targ
 ###########################
 # PHP 8 Repositories      #
 ###########################
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 echo "deb https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/php.list
 ${wget} -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
 ###########################
@@ -417,6 +424,9 @@ echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 
 ###########################
 # DB Repositories         #
 ###########################
+fi
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 if [ $DATABASE == "m" ]
 then
 ${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
@@ -435,6 +445,7 @@ ${curl} -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_re
 else
 	${curl} -fsSl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null
 	echo deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list        
+fi
 fi
 ###########################
 # D: Entfernen Autoupdates#
@@ -543,9 +554,13 @@ ${su} - acmeuser -c ".acme.sh/acme.sh --set-default-ca --server letsencrypt"
 ${clear}
 ${echo} "PHP-Installation"
 ${echo} ""
-sleep 3
 ${apt} install -y php-common php$PHPVERSION-{fpm,gd,curl,xml,zip,intl,mbstring,bz2,ldap,apcu,bcmath,gmp,imagick,igbinary,redis,smbclient,sqlite3,cli,common,opcache,readline} imagemagick ldap-utils nfs-common cifs-utils --allow-change-held-packages
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 ${apt} install -y libmagickcore-6.q16-6-extra --allow-change-held-packages
+else
+${apt} install -y libmagickcore-7.q16-10-extra --allow-change-held-packages 
+fi
 AvailableRAM=$(/usr/bin/awk '/MemAvailable/ {printf "%d", $2/1024}' /proc/meminfo)
 ${cp} /etc/php/$PHPVERSION/fpm/pool.d/www.conf /etc/php/$PHPVERSION/fpm/pool.d/www.conf.bak
 ${cp} /etc/php/$PHPVERSION/fpm/php-fpm.conf /etc/php/$PHPVERSION/fpm/php-fpm.conf.bak
@@ -554,7 +569,12 @@ ${cp} /etc/php/$PHPVERSION/fpm/php.ini /etc/php/$PHPVERSION/fpm/php.ini.bak
 ${cp} /etc/php/$PHPVERSION/mods-available/opcache.ini /etc/php/$PHPVERSION/mods-available/opcache.ini.bak
 ${cp} /etc/php/$PHPVERSION/mods-available/apcu.ini /etc/php/$PHPVERSION/mods-available/apcu.ini.bak
 ${cp} /etc/php/$PHPVERSION/fpm/php-fpm.conf /etc/php/$PHPVERSION/fpm/php-fpm.conf.bak
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 ${cp} /etc/ImageMagick-6/policy.xml /etc/ImageMagick-6/policy.xml.bak
+else
+${cp} /etc/ImageMagick-7/policy.xml /etc/ImageMagick-7/policy.xml.bak
+fi
 ${sed} -i 's/pm = dynamic/pm = ondemand/' /etc/php/$PHPVERSION/fpm/pool.d/www.conf
 ${sed} -i 's/;env\[HOSTNAME\] = /env[HOSTNAME] = /' /etc/php/$PHPVERSION/fpm/pool.d/www.conf
 ${sed} -i 's/;env\[TMP\] = /env[TMP] = /' /etc/php/$PHPVERSION/fpm/pool.d/www.conf
@@ -608,10 +628,18 @@ ${sed} -i '$aopcache.jit_buffer_size=256M' /etc/php/$PHPVERSION/mods-available/o
 ${sed} -i 's|;emergency_restart_threshold.*|emergency_restart_threshold = 10|g' /etc/php/$PHPVERSION/fpm/php-fpm.conf
 ${sed} -i 's|;emergency_restart_interval.*|emergency_restart_interval = 1m|g' /etc/php/$PHPVERSION/fpm/php-fpm.conf
 ${sed} -i 's|;process_control_timeout.*|process_control_timeout = 10|g' /etc/php/$PHPVERSION/fpm/php-fpm.conf
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 ${sed} -i 's/rights=\"none\" pattern=\"PS\"/rights=\"read|write\" pattern=\"PS\"/' /etc/ImageMagick-6/policy.xml
 ${sed} -i 's/rights=\"none\" pattern=\"EPS\"/rights=\"read|write\" pattern=\"EPS\"/' /etc/ImageMagick-6/policy.xml
 ${sed} -i 's/rights=\"none\" pattern=\"PDF\"/rights=\"read|write\" pattern=\"PDF\"/' /etc/ImageMagick-6/policy.xml
 ${sed} -i 's/rights=\"none\" pattern=\"XPS\"/rights=\"read|write\" pattern=\"XPS\"/' /etc/ImageMagick-6/policy.xml
+else
+${sed} -i 's/rights=\"none\" pattern=\"PS\"/rights=\"read|write\" pattern=\"PS\"/' /etc/ImageMagick-7/policy.xml
+${sed} -i 's/rights=\"none\" pattern=\"EPS\"/rights=\"read|write\" pattern=\"EPS\"/' /etc/ImageMagick-7/policy.xml
+${sed} -i 's/rights=\"none\" pattern=\"PDF\"/rights=\"read|write\" pattern=\"PDF\"/' /etc/ImageMagick-7/policy.xml
+${sed} -i 's/rights=\"none\" pattern=\"XPS\"/rights=\"read|write\" pattern=\"XPS\"/' /etc/ImageMagick-7/policy.xml
+fi
 if [ ! -e "/usr/bin/gs" ]; then
 ${ln} -s /usr/local/bin/gs /usr/bin/gs
 fi
@@ -730,7 +758,7 @@ EOF
         mariadb -u root -e "SET PASSWORD FOR root@'localhost' = PASSWORD('$MARIADBROOTPASSWORD'); FLUSH PRIVILEGES;"
 else
 cd /
-${apt} install -y php$PHPVERSION-pgsql postgresql-16 --allow-change-held-packages
+${apt} install -y php$PHPVERSION-pgsql postgresql-17 --allow-change-held-packages
 sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}';"
 sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UNICODE';"
 sudo -u postgres psql -c "ALTER DATABASE ${NCDBNAME} OWNER TO ${NCDBUSER};"
@@ -804,19 +832,27 @@ fi
 ${clear}
 ${echo} "REDIS-Installation"
 ${echo} ""
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 ${curl} -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
 ${chmod} 644 /usr/share/keyrings/redis-archive-keyring.gpg
 ${echo} "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb bookworm main" | tee /etc/apt/sources.list.d/redis.list
 ${apt} update
+fi
 ${apt} install -y redis-server redis-tools --allow-change-held-packages
 ${cp} /etc/redis/redis.conf /etc/redis/redis.conf.bak
 ${sed} -i 's/port 6379/port 0/' /etc/redis/redis.conf
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
 ${sed} -i 's/\# unixsocket \/run\/redis.sock/unixsocket \/var\/run\/redis\/redis-server.sock/' /etc/redis/redis.conf
+else
+${sed} -i 's/\# unixsocket \/run\/redis/redis-server.sock \/var\/run\/redis\/redis-server.sock/' /etc/redis/redis.conf
+fi
 ${sed} -i 's/\# unixsocketperm 700/unixsocketperm 770/' /etc/redis/redis.conf
 ${sed} -i 's/\# maxclients 10000/maxclients 10240/' /etc/redis/redis.conf
 ${sed} -i "s/\# requirepass foobared/requirepass $REDISPASSWORD/" /etc/redis/redis.conf
-${cp} /etc/sysctl.conf /etc/sysctl.conf.bak
-${sed} -i '$avm.overcommit_memory = 1' /etc/sysctl.conf
+${wget} -O /etc/sysctl.d/100-nextcloud.conf -q https://codeberg.org/criegerde/nextcloud/raw/branch/master/etc/sysctl.d/101-redis.conf
+${systemctl} restart systemd-sysctl.service
 ${usermod} -a -G redis www-data
 ###########################
 # Self-Signed-SSL         #
