@@ -846,7 +846,7 @@ if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
 then
 ${sed} -i 's/\# unixsocket \/run\/redis.sock/unixsocket \/var\/run\/redis\/redis-server.sock/' /etc/redis/redis.conf
 else
-${sed} -i 's/\# unixsocket \/run\/redis/redis-server.sock \/var\/run\/redis\/redis-server.sock/' /etc/redis/redis.conf
+${sed} -i 's/\# unixsocket \/run\/redis\/redis-server.sock \/var\/run\/redis\/redis-server.sock/' /etc/redis/redis.conf
 fi
 ${sed} -i 's/\# unixsocketperm 700/unixsocketperm 770/' /etc/redis/redis.conf
 ${sed} -i 's/\# maxclients 10000/maxclients 10240/' /etc/redis/redis.conf
