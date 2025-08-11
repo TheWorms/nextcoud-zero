@@ -1269,7 +1269,6 @@ sleep 3
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable survey_client
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable firstrunwizard
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable federation
-${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable support
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable logreader
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ config:app:set settings profile_enabled_by_default --value="0"
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:enable admin_audit
@@ -1351,6 +1350,7 @@ ${chmod} +x /home/"$BENUTZERNAME"/update.sh
 # D: Abschlußbildschirm   #
 # E: Final screen         #
 ###########################
+${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable support
 ${clear}
 ${echo} "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
 ${echo} ""
