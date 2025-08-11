@@ -1230,7 +1230,7 @@ EOF
 touch /var/log/nextcloud/$NEXTCLOUDDNS.log
 chown -R www-data_www-data /var/log/nextcloud/$NEXTCLOUDDNS.log
 ${systemctl} enable --now fail2ban
-${systemctl} restart --now fail2ban
+${systemctl} restart fail2ban
 ###########################
 # Installation crowdsec   #
 ###########################
