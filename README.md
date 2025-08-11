@@ -10,7 +10,7 @@ E: Install your own Nextcloud server in less than 10 minutes.
 * <b>Ubuntu 24 LTS</b> [x86_64] / <b>Debian 12 und 13</b> [x86_64] 
 * NGINX ≥ 1.29 from nginx
 * Auswahl / Option: PHP 8.4 // PHP 8.3 // PHP 8.2 // PHP 8.1
-* Auswahl / Option: MariaDB 11.4/8 // postgreSQL 16/17
+* Auswahl / Option: MariaDB 11.4/8 // postgreSQL 17
 * Auswahl / Option: Self-signed // Let's Encrypt certificates
 * Auswahl / Option: Nextcloud Release ≥ 29<br>
 * Auswahl / Option: Nextcloud Office/OnlyOffice
