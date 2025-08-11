@@ -1193,6 +1193,45 @@ ${chown} -R www-data:www-data /var/www
 ###########################
 restart_all_services
 ###########################
+###########################
+# Installation fail2ban   #
+###########################
+${clear}
+${echo} "fail2ban-Installation"
+${echo} ""
+sleep 3
+${apt} install -y fail2ban --allow-change-held-packages
+${touch} /etc/fail2ban/filter.d/nextcloud.conf
+${cat} <<EOF >/etc/fail2ban/filter.d/nextcloud.conf
+[Definition]
+_groupsre = (?:(?:,?\s*"\w+":(?:"[^"]+"|\w+))*)
+failregex = ^\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Login failed:
+            ^\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Two-factor challenge failed:
+            ^\{%(_groupsre)s,?\s*"remoteAddr":"<HOST>"%(_groupsre)s,?\s*"message":"Trusted domain error.
+datepattern = ,?\s*"time"\s*:\s*"%%Y-%%m-%%d[T ]%%H:%%M:%%S(%%z)?"
+EOF
+${touch} /etc/fail2ban/jail.d/nextcloud.local
+${cat} <<EOF >/etc/fail2ban/jail.d/nextcloud.local
+[DEFAULT]
+maxretry=3
+bantime=1800
+findtime = 1800
+[nextcloud]
+backend = auto
+enabled = true
+port = 80,443
+protocol = tcp
+filter = nextcloud
+maxretry = 5
+logpath = /var/log/nextcloud/$NEXTCLOUDDNS.log
+[nginx-http-auth]
+enabled = true
+EOF
+touch /var/log/nextcloud/$NEXTCLOUDDNS.log
+chown -R www-data_www-data /var/log/nextcloud/$NEXTCLOUDDNS.log
+${systemctl} enable --now fail2ban
+${systemctl} restart --now fail2ban
+###########################
 # Installation crowdsec   #
 ###########################
 ${clear}
@@ -1222,6 +1261,17 @@ cscli parsers install crowdsecurity/sshd-logs
 ${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ${cp} /etc/crowdsec/acquis.yaml /etc/crowdsec/acquis.yaml.bak
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
+${cat} <<EOF >>/etc/crowdsec/acquis.yaml
+#Nextcloud by c-rieger.de
+filenames:
+ - /var/log/nextcloud/$NEXTCLOUDDNS.log
+labels:
+  type: Nextcloud
+---
+EOF
+else
 ${cat} <<EOF >>/etc/crowdsec/acquis.yaml
 #Nextcloud by c-rieger.de
 filenames:
@@ -1230,6 +1280,7 @@ filenames:
 #  type: Nextcloud
 ---
 EOF
+fi
 ${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ###########################
