@@ -1190,8 +1190,8 @@ logpath = /var/log/nextcloud/$NEXTCLOUDDNS.log
 [nginx-http-auth]
 enabled = true
 EOF
-touch /var/log/nextcloud/$NEXTCLOUDDNS.log
-chown -R www-data_www-data /var/log/nextcloud/$NEXTCLOUDDNS.log
+${touch} /var/log/nextcloud/$NEXTCLOUDDNS.log
+${chown} -R www-data:www-data /var/log/nextcloud/$NEXTCLOUDDNS.log
 ${systemctl} enable --now fail2ban
 ${systemctl} restart fail2ban
 ###########################
