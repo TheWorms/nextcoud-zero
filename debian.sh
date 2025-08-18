@@ -1244,6 +1244,7 @@ if [ "$(lsb_release -r | awk '{ print $2 }')" = "13" ]
 then
 sed -i 's/trixie/bookworm/' /etc/apt/sources.list.d/crowdsec_crowdsec.list
 fi
+${apt} update
 ${apt} install -y crowdsec
 ${apt} install -y crowdsec-firewall-bouncer
 ${systemctl} reload crowdsec.service
