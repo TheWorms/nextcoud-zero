@@ -55,7 +55,7 @@ if [ -f "$CONFIGFILE" ]; then
         . ./$CONFIGFILE
         NCDBNAME="${NCDBNAME,,}"
         NCDBUSER="${NCDBUSER,,}"
-        #sleep 2
+        #sleep 1
 else
         clear
         echo ""
@@ -394,11 +394,11 @@ ${clear}
 ${echo} "Systemaktualisierungen u. Rerepositories"
 ${echo} "System updates and software repositories"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} update
 ${apt} upgrade -y
 ${apt} install -y apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq \
-libfile-fcntllock-perl libfontconfig1 libfuse2 locate nodejs npm net-tools rsyslog screen smbclient socat software-properties-common ssl-cert tree unzip wget zip ubuntu-keyring
+libfile-fcntllock-perl libfontconfig1 libfuse2 locate npm net-tools rsyslog screen smbclient socat software-properties-common ssl-cert tree unzip wget zip ubuntu-keyring
 ###########################
 # D: Energiesparmodus: aus#
 # E: Energy mode: off     #
@@ -460,7 +460,7 @@ ${rm} -Rf /etc/apache2 /etc/nginx
 ${clear}
 ${echo} "NGINX-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} update
 ${apt} install -y nginx --allow-change-held-packages
 ${systemctl} enable nginx.service
@@ -542,7 +542,7 @@ ${su} - acmeuser -c ".acme.sh/acme.sh --set-default-ca --server letsencrypt"
 ${clear}
 ${echo} "PHP-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} install -y php-common php$PHPVERSION-{fpm,gd,curl,xml,zip,intl,mbstring,bz2,ldap,apcu,bcmath,gmp,imagick,igbinary,redis,smbclient,sqlite3,cli,common,opcache,readline} imagemagick ldap-utils nfs-common cifs-utils --allow-change-held-packages
 ${apt} install -y libmagickcore-6.q16-6-extra --allow-change-held-packages
 AvailableRAM=$(/usr/bin/awk '/MemAvailable/ {printf "%d", $2/1024}' /proc/meminfo)
@@ -625,7 +625,7 @@ ${systemctl} restart nginx
 ${clear}
 ${echo} "DB-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 if [ $DATABASE == "m" ]
 then
         ${apt} install -y php$PHPVERSION-mysql libdbd-mysql-perl libmariadb3 mariadb-common mysql-common mariadb-server mariadb-client --allow-change-held-packages
@@ -1060,7 +1060,7 @@ else
 sudo -u www-data php /var/www/nextcloud/occ maintenance:install --database "pgsql" --database-name "${NCDBNAME}" --database-user "${NCDBUSER}" --database-pass "${NCDBPASSWORD}" --admin-user "${NEXTCLOUDADMINUSER}" --admin-pass "${NEXTCLOUDADMINUSERPASSWORD}" --data-dir "${NEXTCLOUDDATAPATH}"
 fi
 ${echo} ""
-sleep 2
+sleep 1
 declare -l YOURSERVERNAME
 YOURSERVERNAME=$(hostname)
 ###########################
@@ -1162,7 +1162,7 @@ restart_all_services
 ${clear}
 ${echo} "fail2ban-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} install -y fail2ban --allow-change-held-packages
 ${touch} /etc/fail2ban/filter.d/nextcloud.conf
 ${cat} <<EOF >/etc/fail2ban/filter.d/nextcloud.conf
@@ -1201,7 +1201,7 @@ ${clear}
 echo ""
 ${echo} " » Crowdsec-Installation"
 ${echo} ""
-sleep 2
+sleep 1
 ${curl} -s https://packagecloud.io/install/repositories/crowdsec/crowdsec/script.deb.sh | sudo bash
 if [ "$(lsb_release -r | awk '{ print $2 }')" = "24.04" ]
 then
@@ -1245,7 +1245,7 @@ ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ${clear}
 ${echo} "ufw-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} install -y ufw --allow-change-held-packages
 ufw=$(command -v ufw)
 ${ufw} allow 80/tcp comment "LetsEncrypt(http)"
@@ -1265,7 +1265,7 @@ ${systemctl} restart redis-server ufw$
 ${clear}
 ${echo} "Nextcloud-Anpassungen/-Customizing"
 ${echo} ""
-sleep 3
+sleep 1
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable survey_client
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable firstrunwizard
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable federation

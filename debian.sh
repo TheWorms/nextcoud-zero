@@ -55,7 +55,7 @@ if [ -f "$CONFIGFILE" ]; then
         . ./$CONFIGFILE
         NCDBNAME="${NCDBNAME,,}"
         NCDBUSER="${NCDBUSER,,}"
-        # sleep 2
+        # sleep 1
 else
         clear
         echo ""
@@ -248,11 +248,11 @@ if [ ! -d "/home/$BENUTZERNAME/Nextcloud-Installationsskript/" ]; then
   echo "*************************************************"
   echo ""
   echo -e "* Press Ctrl+C To abort  // Drücke STRG+C um abzubrechen"
-  if ([ "$(lsb_release -r | awk '{ print $2 }')" = "13" ]);
-  then
-  PHPVERSION="8.4"
-  fi
-  seconds=3
+  # if ([ "$(lsb_release -r | awk '{ print $2 }')" = "13" ]);
+  # then
+  # PHPVERSION="8.4"
+  # fi
+  seconds=2
   while [ $seconds -gt 0 ]; do
    echo -ne "* INSTALLATION STARTET IN $seconds\033[0K\r"
    sleep 1
@@ -390,12 +390,12 @@ ${clear}
 ${echo} "Systemaktualisierungen u. Rerepositories"
 ${echo} "System updates and software repositories"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} update
 ${apt} upgrade -y
 ${apt} install -y \
 apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq \
-libfile-fcntllock-perl libfontconfig1 libfuse2 locate nodejs npm net-tools rsyslog screen smbclient socat software-properties-common \
+libfile-fcntllock-perl libfontconfig1 libfuse2 locate npm net-tools rsyslog screen smbclient socat software-properties-common \
 ssl-cert tree unzip wget zip
 if [ "$(lsb_release -r | awk '{ print $2 }')" = "20.04" ] || [ "$(lsb_release -r | awk '{ print $2 }')" = "22.04" ]
 then
@@ -411,8 +411,8 @@ ${systemctl} mask sleep.target suspend.target hibernate.target hybrid-sleep.targ
 ###########################
 # PHP 8 Repositories      #
 ###########################
-if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
-then
+# if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+# then
 echo "deb https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/php.list
 ${wget} -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
 ###########################
@@ -424,9 +424,9 @@ echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 
 ###########################
 # DB Repositories         #
 ###########################
-fi
-if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
-then
+# fi
+# if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+# then
 if [ $DATABASE == "m" ]
 then
 ${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
@@ -446,7 +446,7 @@ else
 	${curl} -fsSl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null
 	echo deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list        
 fi
-fi
+# fi
 ###########################
 # D: Entfernen Autoupdates#
 # E: Remove unatt.upgrades#
@@ -472,7 +472,7 @@ ${rm} -Rf /etc/apache2 /etc/nginx
 ${clear}
 ${echo} "NGINX-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} update
 ${apt} install -y nginx --allow-change-held-packages
 ${systemctl} enable nginx.service
@@ -653,7 +653,7 @@ ${systemctl} restart php$PHPVERSION-fpm nginx
 ${clear}
 ${echo} "DB-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 if [ $DATABASE == "m" ]
 then
         ${apt} install -y php$PHPVERSION-mysql libdbd-mysql-perl libmariadb3 mariadb-common mysql-common mariadb-server mariadb-client --allow-change-held-packages
@@ -1097,7 +1097,7 @@ else
 sudo -u www-data php /var/www/nextcloud/occ maintenance:install --database "pgsql" --database-name "${NCDBNAME}" --database-user "${NCDBUSER}" --database-pass "${NCDBPASSWORD}" --admin-user "${NEXTCLOUDADMINUSER}" --admin-pass "${NEXTCLOUDADMINUSERPASSWORD}" --data-dir "${NEXTCLOUDDATAPATH}"
 fi
 ${echo} ""
-sleep 2
+sleep 1
 declare -l YOURSERVERNAME
 YOURSERVERNAME=$(hostname)
 ###########################
@@ -1199,7 +1199,7 @@ restart_all_services
 ${clear}
 ${echo} "fail2ban-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} install -y fail2ban --allow-change-held-packages
 ${touch} /etc/fail2ban/filter.d/nextcloud.conf
 ${cat} <<EOF >/etc/fail2ban/filter.d/nextcloud.conf
@@ -1238,7 +1238,7 @@ ${clear}
 echo ""
 ${echo} " » Crowdsec-Installation"
 ${echo} ""
-sleep 2
+sleep 1
 ${curl} -s https://packagecloud.io/install/repositories/crowdsec/crowdsec/script.deb.sh | sudo bash
 ${apt} install -y crowdsec
 ${apt} install -y crowdsec-firewall-bouncer
@@ -1289,7 +1289,7 @@ ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ${clear}
 ${echo} "ufw-Installation"
 ${echo} ""
-sleep 3
+sleep 1
 ${apt} install -y ufw --allow-change-held-packages
 ufw=$(command -v ufw)
 ${ufw} allow 80/tcp comment "LetsEncrypt(http)"
@@ -1309,7 +1309,7 @@ ${systemctl} restart redis-server ufw
 ${clear}
 ${echo} "Nextcloud-Anpassungen/-Customizing"
 ${echo} ""
-sleep 3
+sleep 1
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable survey_client
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable firstrunwizard
 ${sudo} -u www-data /usr/bin/php /var/www/nextcloud/occ app:disable federation
