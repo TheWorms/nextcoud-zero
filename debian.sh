@@ -1212,8 +1212,6 @@ cscli parsers install crowdsecurity/sshd-logs
 ${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ${cp} /etc/crowdsec/acquis.yaml /etc/crowdsec/acquis.yaml.bak
-if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
-then
 ${cat} <<EOF >>/etc/crowdsec/acquis.yaml
 #Nextcloud by c-rieger.de
 filenames:
@@ -1222,17 +1220,6 @@ labels:
   type: Nextcloud
 ---
 EOF
-else
-${cat} <<EOF >>/etc/crowdsec/acquis.yaml
-#Nextcloud by c-rieger.de
-filenames:
- - /var/log/nextcloud/$NEXTCLOUDDNS.log
-#labels:
-#  type: Nextcloud
----
-EOF
-fi
-${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ###########################
 # Installation ufw        #

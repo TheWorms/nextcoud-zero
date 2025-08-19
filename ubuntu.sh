@@ -1182,7 +1182,6 @@ labels:
   type: Nextcloud
 ---
 EOF
-${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
 ###########################
 # Installation ufw        #
