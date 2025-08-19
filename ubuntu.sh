@@ -75,6 +75,7 @@ fi
 touch /tmp/installation
 clear
 start=$(date +%s)
+apt update && apt upgrade -y && apt autoremove -y && apt autoclean -y
 # D: Linuxbenutzer ermitteln
 # E: identify the current user
 BENUTZERNAME=$(logname)
@@ -142,62 +143,6 @@ echo  -e "\033[0m"
 echo ""
 exit 1
 fi
-###########################
-# Uninstall-Skript        #
-###########################
-mkdir -p /home/"$BENUTZERNAME"/Nextcloud-Installationsskript/
-touch /home/"$BENUTZERNAME"/Nextcloud-Installationsskript/uninstall.sh
-cat <<EOF >/home/"$BENUTZERNAME"/Nextcloud-Installationsskript/uninstall.sh
-#!/bin/bash
-if [ "\$(id -u)" != "0" ]
-then
-clear
-echo ""
-echo "*****************************"
-echo "* BITTE ALS ROOT AUSFÜHREN! *"
-echo "*                           *"
-echo "* PLEASE OPERATE AS ROOT!   *"
-echo "*****************************"
-echo ""
-exit 1
-fi
-clear
-echo "*************************************************************************************"
-echo "*                        ACHTUNG! WARNING! ACHTUNG! WARNING!                        *"
-echo "*                                                                                   *"
-echo "*   Nextcloud und ALLE Benutzer-Daten und -Dateien werden unwiderruflich gelöscht!  *"
-echo "* Nextcloud as well as ALL user files will be IRREVERSIBLY REMOVED from the system! *"
-echo "*                                                                                   *"
-echo "*************************************************************************************"
-echo
-echo "Press Ctrl+C To Abort  // Drücke STRG+C um abzubrechen"
-echo
-seconds=$((5))
-while [ \$seconds -gt 0 ]; do
-   echo -ne "Removal begins after: \$seconds\033[0K\r"
-   sleep 1
-   : \$((seconds--))
-done
-rm -Rf $NEXTCLOUDDATAPATH
-mv /etc/hosts.bak /etc/hosts
-apt remove --purge --allow-change-held-packages -y lsb-release iputils-ping net-tools figlet apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq libfile-fcntllock-perl libfontconfig1 libfuse2 locate net-tools rsyslog screen smbclient socat software-properties-common ssl-cert tree unzip wget zip nginx php-common php$PHPVERSION-* imagemagick ldap-utils nfs-common cifs-utils libmagickcore-6.q16-6-extra redis-* ssl-cert bzip2 crowdsec crowdsec-firewall-bouncer-nftables ufw mariadb-* mysql-* galera-*
-
-rm -Rf /etc/ufw /etc/crowdsec /var/www /etc/mysql /etc/postgresql /etc/postgresql-common /var/lib/mysql /var/lib/postgresql /etc/letsencrypt /var/log/nextcloud /home/"$BENUTZERNAME"/"$NEXTCLOUDDNS"/Nextcloud-Installationsskript/install.log /home/"$BENUTZERNAME"/"$NEXTCLOUDDNS"/Nextcloud-Installationsskript/update.sh
-rm -Rf /etc/nginx /usr/share/keyrings/nginx-archive-keyring.gpg /usr/share/keyrings/postgresql-archive-keyring.gpg
-add-apt-repository ppa:ondrej/php -ry
-rm -f /etc/ssl/certs/dhparam.pem /etc/apt/sources.list.d/* /etc/motd /root/.bash_aliases
-deluser --remove-all-files acmeuser
-crontab -u www-data -r
-rm -f /etc/sudoers.d/acmeuser
-apt autoremove -y
-apt autoclean -y
-sed -i '/vm.overcommit_memory = 1/d' /etc/sysctl.conf
-rm -f /tmp/installation
-echo ""
-echo "Done!"
-exit 0
-EOF
-chmod +x /home/"$BENUTZERNAME"/Nextcloud-Installationsskript/uninstall.sh
 ##########################
 # Re-Install. verhindern #
 # Prevent Second Run     #
