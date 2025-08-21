@@ -778,13 +778,10 @@ fi
 ${clear}
 ${echo} "REDIS-Installation"
 ${echo} ""
-if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
-then
 ${curl} -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
 ${chmod} 644 /usr/share/keyrings/redis-archive-keyring.gpg
 ${echo} "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb bookworm main" | tee /etc/apt/sources.list.d/redis.list
 ${apt} update
-fi
 ${apt} install -y redis-server redis-tools --allow-change-held-packages
 ${cp} /etc/redis/redis.conf /etc/redis/redis.conf.bak
 ${sed} -i 's/port 6379/port 0/' /etc/redis/redis.conf
