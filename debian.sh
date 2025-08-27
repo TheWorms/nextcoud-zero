@@ -925,9 +925,9 @@ server {
     fastcgi_send_timeout 3600;
     fastcgi_connect_timeout 3600;
     fastcgi_max_temp_file_size 0;
-    fastcgi_param HTTP_HOST $host;
+    fastcgi_param HTTP_HOST \$host;
     add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
-    add_header X-FastCGI-Cache $upstream_cache_status always;
+    add_header X-FastCGI-Cache \$upstream_cache_status always;
     }
     location ~ \.(?:css|js|mjs|svg|gif|ico|jpg|png|webp|wasm|tflite|map|ogg|flac)$ {
     try_files \$uri /index.php\$request_uri;
