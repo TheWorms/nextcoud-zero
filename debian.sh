@@ -1,4 +1,4 @@
-#!/bin/bash
+git #!/bin/bash
 ##########################################################################################
 # DEBIAN 12 und Debian 13 x86_64
 # Nextcloud latest (or older Versions)
@@ -836,11 +836,11 @@ ${cat} <<EOF >/etc/nginx/conf.d/nextcloud.conf
 limit_req_zone \$binary_remote_addr zone=NextcloudRateLimit:10m rate=2r/s;
 server {
   listen 443 ssl;
-  listen 443 quic reuseport;
+  #listen 443 quic reuseport;
   listen [::]:443 ssl;
-  listen [::]:443 quic reuseport;
+  #listen [::]:443 quic reuseport;
   http2 on;
-  http3 on;
+  #http3 on;
   server_name cloud.server.io;
   ssl_certificate /etc/ssl/certs/ssl-cert-snakeoil.pem;
   ssl_certificate_key /etc/ssl/private/ssl-cert-snakeoil.key;
@@ -877,10 +877,10 @@ server {
   add_header X-Permitted-Cross-Domain-Policies    "none"          always;
   add_header X-Robots-Tag                         "noindex, nofollow" always;
   add_header X-XSS-Protection                     "1; mode=block" always;
-  add_header Alt-Svc                              'h3=":\$server_port"; ma=86400';
-  add_header x-quic                               "h3";
-  add_header Alt-Svc                              'h3-29=":\$server_port"';
-  add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
+  #add_header Alt-Svc                              'h3=":\$server_port"; ma=86400';
+  #add_header x-quic                               "h3";
+  #add_header Alt-Svc                              'h3-29=":\$server_port"';
+  #add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
   fastcgi_hide_header X-Powered-By;
   include mime.types;
   types {
@@ -925,9 +925,9 @@ server {
     fastcgi_send_timeout 3600;
     fastcgi_connect_timeout 3600;
     fastcgi_max_temp_file_size 0;
-    fastcgi_param HTTP_HOST \$host;
-    add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
-    add_header X-FastCGI-Cache \$upstream_cache_status always;
+    #fastcgi_param HTTP_HOST \$host;
+    #add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
+    #add_header X-FastCGI-Cache \$upstream_cache_status always;
     }
     location ~ \.(?:css|js|mjs|svg|gif|ico|jpg|png|webp|wasm|tflite|map|ogg|flac)$ {
     try_files \$uri /index.php\$request_uri;
@@ -940,9 +940,9 @@ server {
     add_header X-Permitted-Cross-Domain-Policies    "none"          always;
     add_header X-Robots-Tag                         "noindex, nofollow" always;
     add_header X-XSS-Protection                     "1; mode=block" always;
-    add_header Alt-Svc                              'h3=":\$server_port"; ma=86400';
-    add_header x-quic                               "h3";
-    add_header Alt-Svc                              'h3-29=":\$server_port"';
+    #add_header Alt-Svc                              'h3=":\$server_port"; ma=86400';
+    #add_header x-quic                               "h3";
+    #add_header Alt-Svc                              'h3-29=":\$server_port"';
     expires 6M;
     access_log off;
     location ~ \.wasm\$ {
@@ -964,7 +964,7 @@ server {
     }    
   location / {
     try_files \$uri \$uri/ /index.php\$request_uri;
-    add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
+    #add_header Alt-Svc 'h3=":443"; ma=86400, h3-29=":443"; ma=86400' always;
     }
 }
 EOF
