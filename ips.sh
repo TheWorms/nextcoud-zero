@@ -45,16 +45,16 @@ cscli collections install crowdsecurity/nextcloud
 cscli collections install crowdsecurity/nginx
 cscli collections install crowdsecurity/sshd
 systemctl reload crowdsec && systemctl restart crowdsec
-cp /etc/crowdsec/acquis.yaml /etc/crowdsec/acquis.yaml.bak
-cat <<EOF >>/etc/crowdsec/acquis.yaml
+${touch} /etc/crowdsec/acquis.d/setup.nextcloud.yaml
+${cat} <<EOF >>/etc/crowdsec/acquis.d/setup.nextcloud.yaml
 #Nextcloud by c-rieger.de
 filenames:
- - /var/log/nextcloud/nextcloud.log
+ - /var/log/nextcloud/$NEXTCLOUDDNS.log
 labels:
   type: Nextcloud
 ---
 EOF
-systemctl reload crowdsec && systemctl restart crowdsec.service crowdsec-firewall-bouncer.service
+systemctl daemon-reload && systemctl restart crowdsec.service crowdsec-firewall-bouncer.service
 clear
 echo ""
 echo " » fail2ban entfernt // removed           [OK]"
