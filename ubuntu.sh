@@ -1173,8 +1173,8 @@ cscli parsers install crowdsecurity/sshd-success-logs
 cscli parsers install crowdsecurity/sshd-logs
 ${systemctl} reload crowdsec.service
 ${systemctl} restart crowdsec.service crowdsec-firewall-bouncer.service
-${cp} /etc/crowdsec/acquis.yaml /etc/crowdsec/acquis.yaml.bak
-${cat} <<EOF >>/etc/crowdsec/acquis.yaml
+${touch} /etc/crowdsec/acquis.d/setup.nextcloud.yaml
+${cat} <<EOF >>/etc/crowdsec/acquis.d/setup.nextcloud.yaml
 #Nextcloud by c-rieger.de
 filenames:
  - /var/log/nextcloud/$NEXTCLOUDDNS.log
