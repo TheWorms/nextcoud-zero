@@ -157,11 +157,8 @@ if [ -e "/var/www/nextcloud/config/config.php" ] || [ -e /etc/nginx/conf.d/nextc
   echo "* Nextcloud ist auf diesem System bereits installiert!"
   echo "* Nextcloud has already been installed on this system!"
   echo ""
-  echo "* Bitte entfernen Sie alles komplett, bevor Sie mit einer Installation fortfahren."
-  echo "* Please remove it completely before proceeding to a new installation."
-  echo ""
-  echo "* Das Uninstall-Skript finden Sie hier // Please find the uninstall script here:"
-  echo "* /home/$BENUTZERNAME/Nextcloud-Installationsskript/uninstall.sh"
+  echo "* Bitte setzen Sie den Server ggf. neu auf, bevor Sie mit einer Installation fortfahren."
+  echo "* Please re-setup the server again before proceeding to a new installation."
   echo ""
   exit 1
 else
