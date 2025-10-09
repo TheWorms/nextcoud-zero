@@ -1,4 +1,4 @@
-git #!/bin/bash
+#!/bin/bash
 ##########################################################################################
 # DEBIAN 12 und Debian 13 x86_64
 # Nextcloud latest (or older Versions)
@@ -710,8 +710,8 @@ EOF
 else
 cd /
 ${apt} install -y php$PHPVERSION-pgsql postgresql-17 --allow-change-held-packages
-sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}';"
-sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UNICODE';"
+sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}' CREATEDB;"
+sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UTF8';"
 sudo -u postgres psql -c "ALTER DATABASE ${NCDBNAME} OWNER TO ${NCDBUSER};"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE ${NCDBNAME} TO ${NCDBUSER};"
 ${systemctl} restart postgresql
