@@ -714,6 +714,7 @@ sudo -u postgres psql -c "CREATE USER ${NCDBUSER} WITH PASSWORD '${NCDBPASSWORD}
 sudo -u postgres psql -c "CREATE DATABASE ${NCDBNAME} TEMPLATE template0 ENCODING 'UTF8';"
 sudo -u postgres psql -c "ALTER DATABASE ${NCDBNAME} OWNER TO ${NCDBUSER};"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE ${NCDBNAME} TO ${NCDBUSER};"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON SCHEMA public TO ${NCDBUSER};"
 ${systemctl} restart postgresql
 ${cp} /etc/php/$PHPVERSION/fpm/conf.d/20-pgsql.ini /etc/php/$PHPVERSION/fpm/conf.d/20-pgsql.ini.bak
 cat <<EOF >>/etc/php/$PHPVERSION/fpm/conf.d/20-pgsql.ini
