@@ -1098,6 +1098,8 @@ ${cat} <<EOF >>/var/www/nextcloud/config/config.php
       'auto_logout' => true,
       'memcache.local' => '\\\\OC\\\\Memcache\\\\APCu',
       'memcache.locking' => '\\\\OC\\\\Memcache\\\\Redis',
+      'minimum.supported.desktop.version' => '3.16.4',
+      'maximum.supported.desktop.version' => '3.17.3',
       'overwriteprotocol' => 'https',
       'preview_max_x' => 1024,
       'preview_max_y' => 768,
