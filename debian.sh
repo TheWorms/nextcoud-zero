@@ -378,8 +378,10 @@ Types: deb
 URIs: https://deb.mariadb.org/11.4/debian
 Suites: bookworm
 Components: main
+# Architectures: amd64
 Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
 EOF
+mkdir -p /etc/apt/keyrings
 ${curl} -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
 WHICH_DEBIAN_VERSION="$(lsb_release -r | awk '{ print $2 }')"
 if [ "$WHICH_DEBIAN_VERSION" == "13" ]; then
