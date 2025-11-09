@@ -377,9 +377,7 @@ ${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
 # https://mariadb.org/download/
 X-Repolib-Name: MariaDB
 Types: deb
-# deb.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
-# URIs: https://deb.mariadb.org/11.1/debian
-URIs: https://dlm.mariadb.com/repo/mariadb-server/11.4/repo/debian
+URIs: https://deb.mariadb.org/11.4/debian
 Suites: bookworm
 Components: main
 Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
