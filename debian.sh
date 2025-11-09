@@ -356,14 +356,14 @@ ${systemctl} mask sleep.target suspend.target hibernate.target hybrid-sleep.targ
 ###########################
 # if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
 # then
-echo "deb https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/php.list
+${echo} "deb https://packages.sury.org/php/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/php.list
 ${wget} -O /etc/apt/trusted.gpg.d/php.gpg https://packages.sury.org/php/apt.gpg
 ###########################
 # NGINX Repositories      #
 ###########################
 ${curl} https://nginx.org/keys/nginx_signing.key | gpg --dearmor | sudo tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/mainline/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
-echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99nginx
+${echo} "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/mainline/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+${echo} -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99nginx
 ###########################
 # DB Repositories         #
 ###########################
@@ -373,19 +373,25 @@ echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 
 if [ $DATABASE == "m" ]
 then
 ${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
-# MariaDB 11.4 repository list - created 2023-11-20 07:47 UTC
-# https://mariadb.org/download/
 X-Repolib-Name: MariaDB
 Types: deb
-URIs: https://deb.mariadb.org/11.4/debian
+URIs: https://deb.mariadb.org/11.1/debian
 Suites: bookworm
 Components: main
 Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
 EOF
 ${curl} -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
+WHICH_DEBIAN_VERSION="$(lsb_release -r | awk '{ print $2 }')"
+if [ "$WHICH_DEBIAN_VERSION" == "13" ]; then
+if ! dpkg -s libaio1 &>/dev/null; then
+${wget} "http://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb"
+${apt} install -y ./"libaio1_0.3.113-4_amd64.deb"
+fi
+fi
+${echo} -e "Package: *\nPin: origin dlm.mariadb.com\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99mariadb
 else
 	${curl} -fsSl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null
-	echo deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list        
+	${echo} deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list        
 fi
 # fi
 ###########################
