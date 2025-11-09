@@ -375,7 +375,7 @@ then
 ${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
 X-Repolib-Name: MariaDB
 Types: deb
-URIs: https://deb.mariadb.org/11.1/debian
+URIs: https://deb.mariadb.org/11.4/debian
 Suites: bookworm
 Components: main
 Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
