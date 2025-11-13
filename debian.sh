@@ -1,6 +1,6 @@
 #!/bin/bash
 ##########################################################################################
-# DEBIAN 12 und Debian 13 x86_64
+# DEBIAN 12/13 x86_64
 # Nextcloud latest (or older Versions)
 # Based on nginx, PHP, MariaDB/postgreSQL, Redis, crowdsec, ufw ...
 # Carsten Rieger IT-Services (https://www.c-rieger.de)
@@ -336,19 +336,19 @@ ${echo} ""
 sleep 1
 ${apt} update
 ${apt} upgrade -y
-${apt} install -y \
 # "SOFTWARE-PROPERTIES-COMMON" removed by debian:
-# apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq \
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
+${apt} install -y \
+apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq \
 libfile-fcntllock-perl libfontconfig1 libfuse2 locate npm net-tools rsyslog screen smbclient socat software-properties-common \
 ssl-cert tree unzip wget zip
+else
+${apt} install -y \
 apt-transport-https bash-completion bzip2 ca-certificates cron curl dialog dirmngr ffmpeg ghostscript gpg gnupg gnupg2 htop jq \
 libfile-fcntllock-perl libfontconfig1 libfuse2 locate npm net-tools rsyslog screen smbclient socat ssl-cert tree unzip wget zip
-if [ "$(lsb_release -r | awk '{ print $2 }')" = "20.04" ] || [ "$(lsb_release -r | awk '{ print $2 }')" = "22.04" ]
-then
-${apt} install -y ubuntu-keyring
-else
-${apt} install -y debian-archive-keyring debian-keyring
 fi
+${apt} install -y debian-archive-keyring debian-keyring
 ###########################
 # D: Energiesparmodus: aus#
 # E: Energy mode: off     #
