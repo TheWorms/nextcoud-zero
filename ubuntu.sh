@@ -1177,7 +1177,7 @@ ${ufw} logging medium && ${ufw} default deny incoming
 ${cat} <<EOF | ${ufw} enable
 y
 EOF
-${systemctl} restart redis-server ufw$
+${systemctl} restart redis-server.service ufw.service
 ###########################
 # D: Nextcloud Anpassungen#
 # E: Nextcloud customizing#
