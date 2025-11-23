@@ -1124,10 +1124,10 @@ ${echo} " » Crowdsec-Installation"
 ${echo} ""
 sleep 1
 ${curl} -s https://packagecloud.io/install/repositories/crowdsec/crowdsec/script.deb.sh | sudo bash
-if [ "$(lsb_release -r | awk '{ print $2 }')" = "24.04" ]
-then
-sed -i 's/noble/jammy/' /etc/apt/sources.list.d/crowdsec_crowdsec.list
-fi
+#if [ "$(lsb_release -r | awk '{ print $2 }')" = "24.04" ]
+#then
+#sed -i 's/noble/jammy/' /etc/apt/sources.list.d/crowdsec_crowdsec.list
+#fi
 ${apt} update
 ${apt} install -y crowdsec
 ${apt} install -y crowdsec-firewall-bouncer
