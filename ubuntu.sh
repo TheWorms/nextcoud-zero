@@ -870,7 +870,7 @@ server {
     fastcgi_param front_controller_active true;
     fastcgi_pass php-handler;
     fastcgi_intercept_errors on;
-    fastcgi_request_buffering off;
+    fastcgi_request_buffering on;
     fastcgi_read_timeout 3600;
     fastcgi_send_timeout 3600;
     fastcgi_connect_timeout 3600;
