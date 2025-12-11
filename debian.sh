@@ -1,10 +1,10 @@
 #!/bin/bash
 ##########################################################################################
-# DEBIAN 12/13 x86_64
+# DEBIAN 13 x86_64
 # Nextcloud latest (or older Versions)
 # Based on nginx, PHP, MariaDB/postgreSQL, Redis, crowdsec, ufw ...
 # Carsten Rieger IT-Services (https://www.c-rieger.de)
-# Nextcloud 29.x - 31.x
+# Nextcloud 31.x, 32.x
 ##########################################################################################
 CONFIGFILE="zero.cfg"
 INSTALLATIONFILE="zero.sh"
@@ -375,25 +375,26 @@ ${echo} -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priorit
 # then
 if [ $DATABASE == "m" ]
 then
-${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
-X-Repolib-Name: MariaDB
-Types: deb
-URIs: https://dlm.mariadb.com/repo/mariadb-server/11.4/repo/debian
-Suites: bookworm
-Components: main
+#${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
+#X-Repolib-Name: MariaDB
+#Types: deb
+#URIs: https://dlm.mariadb.com/repo/mariadb-server/11.4/repo/debian
+#Suites: bookworm
+#Components: main
 # Architectures: amd64
-Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
-EOF
-mkdir -p /etc/apt/keyrings
-${curl} -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
-WHICH_DEBIAN_VERSION="$(lsb_release -r | awk '{ print $2 }')"
-if [ "$WHICH_DEBIAN_VERSION" == "13" ]; then
-if ! dpkg -s libaio1 &>/dev/null; then
-${wget} "http://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb"
-${apt} install -y ./"libaio1_0.3.113-4_amd64.deb"
-fi
-fi
-${echo} -e "Package: *\nPin: origin dlm.mariadb.com\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99mariadb
+#Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
+#EOF
+#mkdir -p /etc/apt/keyrings
+#${curl} -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
+#WHICH_DEBIAN_VERSION="$(lsb_release -r | awk '{ print $2 }')"
+#if [ "$WHICH_DEBIAN_VERSION" == "13" ]; then
+#if ! dpkg -s libaio1 &>/dev/null; then
+#${wget} "http://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb"
+#${apt} install -y ./"libaio1_0.3.113-4_amd64.deb"
+#fi
+#fi
+#${echo} -e "Package: *\nPin: origin dlm.mariadb.com\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99mariadb
+echo "... Will install MariaDB from DEBIAN Repo..."
 else
 	${curl} -fsSl https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | sudo tee /usr/share/keyrings/postgresql.gpg > /dev/null
 	${echo} deb [signed-by=/usr/share/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -cs)-pgdg main | sudo tee /etc/apt/sources.list.d/postgresql.list        
