@@ -786,6 +786,18 @@ ${sed} -i 's/\# unixsocket \/run\/redis.sock/unixsocket \/var\/run\/redis\/redis
 ${sed} -i 's/\# unixsocketperm 700/unixsocketperm 770/' /etc/redis/redis.conf
 ${sed} -i 's/\# maxclients 10000/maxclients 10240/' /etc/redis/redis.conf
 ${sed} -i "s/\# requirepass foobared/requirepass $REDISPASSWORD/" /etc/redis/redis.conf
+if ([ "$(lsb_release -r | awk '{ print $2 }')" = "12" ]);
+then
+cp /etc/sysctl.conf /etc/sysctl.conf.bak
+${cat} <<EOF >>/etc/sysctl.conf
+vm.overcommit_memory = 1
+EOF
+else
+${touch} /etc/sysctl.d/99-redis.conf
+${cat} <<EOF >/etc/sysctl.d/99-redis.conf
+vm.overcommit_memory = 1
+EOF
+fi
 ${wget} -O /etc/sysctl.d/100-nextcloud.conf -q https://codeberg.org/criegerde/nextcloud/raw/branch/master/etc/sysctl.d/101-redis.conf
 ${systemctl} restart systemd-sysctl.service
 ${usermod} -a -G redis www-data
