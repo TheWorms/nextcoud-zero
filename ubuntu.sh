@@ -3,8 +3,8 @@
 # Ubuntu 24 LTS x86_64
 # Nextcloud latest (or older Versions)
 # Based on nginx, PHP, MariaDB/postgreSQL, Redis, crowdsec, ufw ...
-# Carsten Rieger IT-Services (https://www.c-rieger.de)
-# Nextcloud 29.x - 31.x
+# Carsten Rieger || https://www.c-rieger.de
+# Nextcloud 32.x - 33.x
 ##########################################################################################
 CONFIGFILE="zero.cfg"
 INSTALLATIONFILE="zero.sh"
@@ -376,7 +376,7 @@ curl -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_relea
 cat <<EOF >/etc/apt/sources.list.d/mariadb.sources
 X-Repolib-Name: MariaDB
 Types: deb
-URIs: https://deb.mariadb.org/11.4/ubuntu
+URIs: https://deb.mariadb.org/11.8/ubuntu
 Suites: noble
 Components: main main/debug
 # Architectures: amd64
