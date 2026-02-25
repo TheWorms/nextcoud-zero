@@ -3,8 +3,8 @@
 # DEBIAN 13 x86_64
 # Nextcloud latest (or older Versions)
 # Based on nginx, PHP, MariaDB/postgreSQL, Redis, crowdsec, ufw ...
-# Carsten Rieger IT-Services (https://www.c-rieger.de)
-# Nextcloud 31.x, 32.x
+# Carsten Rieger || https://www.c-rieger.de
+# Nextcloud 32.x, 33.x
 ##########################################################################################
 CONFIGFILE="zero.cfg"
 INSTALLATIONFILE="zero.sh"
@@ -378,7 +378,7 @@ then
 #${cat} <<EOF >/etc/apt/sources.list.d/mariadb.sources
 #X-Repolib-Name: MariaDB
 #Types: deb
-#URIs: https://dlm.mariadb.com/repo/mariadb-server/11.4/repo/debian
+#URIs: https://dlm.mariadb.com/repo/mariadb-server/11.8/repo/debian
 #Suites: bookworm
 #Components: main
 # Architectures: amd64
